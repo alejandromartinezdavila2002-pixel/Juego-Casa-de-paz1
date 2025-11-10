@@ -26,7 +26,7 @@
             display: flex; justify-content: center; align-items: flex-start;
             min-height: 100vh; margin: 0;
             color: var(--text-color-light); transition: background-color 0.5s ease;
-            padding-top: 120px;
+            padding: 120px 1rem 2rem 1rem; /* Padding general, se ajustará en móvil */
         }
         #leader-display {
             position: fixed; top: 15px; left: 15px; right: 15px;
@@ -527,6 +527,32 @@
             .add-player-section { flex: 3; } /* 60% del espacio */
             .game-options-section { flex: 2; } /* 40% del espacio, más ancho */
         }
+
+        /* NUEVO: Estilos específicos para móviles */
+        @media (max-width: 767px) {
+            body {
+                padding: 2rem 1rem; /* Menos padding superior en móvil */
+            }
+            .container {
+                padding: 1.5rem; /* Padding más pequeño para los contenedores */
+            }
+            #setup-container h2 {
+                font-size: 2rem; /* Título más pequeño */
+            }
+            #question-text {
+                font-size: 1.3rem; /* Texto de pregunta más pequeño */
+                margin-bottom: 1.5rem;
+            }
+            .btn {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+            /* Ocultar paneles laterales que estorban en móvil */
+            #active-players-panel, #extra-life-btn {
+                display: none !important;
+            }
+        }
+
         #comodin-btn {
             display: none;
             background-color: #f0c419;
